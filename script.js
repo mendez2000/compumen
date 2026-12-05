@@ -2,17 +2,14 @@
 // COMPUMEN - JAVASCRIPT
 // ======================================
 
-// ESPERAR A QUE CARGUE EL DOCUMENTO
-
 document.addEventListener("DOMContentLoaded", () => {
+
   // ======================================
   // MENÚ DE NAVEGACIÓN RESPONSIVE
   // ======================================
 
   const menuToggle = document.getElementById("menuToggle");
   const navMenu = document.getElementById("navMenu");
-
-  // Función para abrir y cerrar el menú
 
   function toggleMenu(forceClose = false) {
     if (!menuToggle || !navMenu) return;
@@ -26,20 +23,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const isOpen = navMenu.classList.contains("active");
 
     menuToggle.setAttribute("aria-expanded", isOpen);
-
     menuToggle.setAttribute(
       "aria-label",
-      isOpen ? "Cerrar menú" : "Abrir menú",
+      isOpen ? "Cerrar menú" : "Abrir menú"
     );
-
-    // Cambiar icono del botón
 
     menuToggle.textContent = isOpen ? "✕" : "☰";
   }
 
-  // Abrir o cerrar al presionar el botón
-
   if (menuToggle && navMenu) {
+
     menuToggle.addEventListener("click", () => {
       toggleMenu();
     });
@@ -65,16 +58,16 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // Cerrar con la tecla ESC
+    // Cerrar con Escape
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" && navMenu.classList.contains("active")) {
         toggleMenu(true);
         menuToggle.focus();
       }
     });
 
-    // Cerrar menú al cambiar a pantalla grande
+    // Cerrar al cambiar a pantalla grande
 
     window.addEventListener("resize", () => {
       if (window.innerWidth > 768) {
@@ -93,18 +86,17 @@ document.addEventListener("DOMContentLoaded", () => {
     currentYear.textContent = new Date().getFullYear();
   }
 
-
-
-
-
   // =====================================
   // AMPLIAR IMÁGENES DE MUNDO TECNOLÓGICO
   // =====================================
 
-  const techImages = document.querySelectorAll(".tech-card img");
+  const techImages = document.querySelectorAll(".tech-card > img");
 
   const lightbox = document.createElement("div");
   lightbox.className = "image-lightbox hidden";
+  lightbox.setAttribute("role", "dialog");
+  lightbox.setAttribute("aria-modal", "true");
+  lightbox.setAttribute("aria-label", "Imagen ampliada");
 
   const enlargedImage = document.createElement("img");
   enlargedImage.alt = "";
@@ -113,28 +105,103 @@ document.addEventListener("DOMContentLoaded", () => {
   document.body.appendChild(lightbox);
 
   techImages.forEach((img) => {
+
     img.addEventListener("click", () => {
+
       enlargedImage.src = img.src;
       enlargedImage.alt = img.alt;
+
       lightbox.classList.remove("hidden");
+
       document.body.style.overflow = "hidden";
+
     });
+
   });
 
   function closeLightbox() {
+
     lightbox.classList.add("hidden");
+
     enlargedImage.src = "";
-    document.body.style.overflow = "";
+    enlargedImage.alt = "";
+
+    // Mantener bloqueado el fondo si un artículo sigue abierto
+
+    if (!document.querySelector(".tech-card details[open]")) {
+      document.body.style.overflow = "";
+    }
+
   }
 
   lightbox.addEventListener("click", closeLightbox);
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !lightbox.classList.contains("hidden")) {
-      closeLightbox();
-    }
+  // ======================================
+  // ARTÍCULOS EN VENTANA AMPLIA
+  // ======================================
+
+  const articleDetails = document.querySelectorAll(
+    ".tech-card > div > details"
+  );
+
+  articleDetails.forEach((details) => {
+
+    details.addEventListener("toggle", () => {
+
+      if (details.open) {
+
+        // Cerrar cualquier otro artículo abierto
+
+        articleDetails.forEach((otherDetails) => {
+          if (otherDetails !== details) {
+            otherDetails.open = false;
+          }
+        });
+
+        // Bloquear desplazamiento del fondo
+
+        document.body.style.overflow = "hidden";
+
+      } else {
+
+        // Restaurar desplazamiento si no hay otro artículo abierto
+
+        if (!document.querySelector(".tech-card details[open]")) {
+          document.body.style.overflow = "";
+        }
+
+      }
+
+    });
+
   });
 
+  // ======================================
+  // CERRAR VENTANAS CON LA TECLA ESCAPE
+  // ======================================
+
+  document.addEventListener("keydown", (event) => {
+
+    if (event.key !== "Escape") return;
+
+    // Cerrar primero la imagen ampliada
+
+    if (!lightbox.classList.contains("hidden")) {
+      closeLightbox();
+      return;
+    }
+
+    // Cerrar el artículo abierto
+
+    const openedArticle = document.querySelector(
+      ".tech-card details[open]"
+    );
+
+    if (openedArticle) {
+      openedArticle.open = false;
+    }
+
+  });
 
   // ======================================
   // CABECERA FIJA COMPUMEN EN LOS ARTÍCULOS
@@ -145,9 +212,12 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   articles.forEach((article) => {
+
     const details = article.closest(".tech-card details");
 
     if (!details) return;
+
+    // Evitar insertar la cabecera más de una vez
 
     if (details.querySelector(".compumen-article-signature")) {
       return;
@@ -186,9 +256,10 @@ document.addEventListener("DOMContentLoaded", () => {
       </p>
     `;
 
-    // Colocar la cabecera al inicio de la ventana
+    // Insertar la cabecera al inicio del artículo
 
     details.insertBefore(signature, details.firstChild);
+
   });
-  
+
 });
