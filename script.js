@@ -92,4 +92,103 @@ document.addEventListener("DOMContentLoaded", () => {
   if (currentYear) {
     currentYear.textContent = new Date().getFullYear();
   }
+
+
+
+
+
+  // =====================================
+  // AMPLIAR IMÁGENES DE MUNDO TECNOLÓGICO
+  // =====================================
+
+  const techImages = document.querySelectorAll(".tech-card img");
+
+  const lightbox = document.createElement("div");
+  lightbox.className = "image-lightbox hidden";
+
+  const enlargedImage = document.createElement("img");
+  enlargedImage.alt = "";
+
+  lightbox.appendChild(enlargedImage);
+  document.body.appendChild(lightbox);
+
+  techImages.forEach((img) => {
+    img.addEventListener("click", () => {
+      enlargedImage.src = img.src;
+      enlargedImage.alt = img.alt;
+      lightbox.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    });
+  });
+
+  function closeLightbox() {
+    lightbox.classList.add("hidden");
+    enlargedImage.src = "";
+    document.body.style.overflow = "";
+  }
+
+  lightbox.addEventListener("click", closeLightbox);
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !lightbox.classList.contains("hidden")) {
+      closeLightbox();
+    }
+  });
+
+
+  // ======================================
+  // CABECERA FIJA COMPUMEN EN LOS ARTÍCULOS
+  // ======================================
+
+  const articles = document.querySelectorAll(
+    ".tech-card .tech-article"
+  );
+
+  articles.forEach((article) => {
+    const details = article.closest(".tech-card details");
+
+    if (!details) return;
+
+    if (details.querySelector(".compumen-article-signature")) {
+      return;
+    }
+
+    const signature = document.createElement("div");
+
+    signature.className = "compumen-article-signature";
+
+    signature.innerHTML = `
+      <div class="compumen-signature-content">
+
+        <img
+          src="imagen/logo9.png"
+          alt="Logo de CompuMen"
+        >
+
+        <div class="compumen-signature-info">
+          <strong>CompuMen</strong>
+
+          <span>Conocimiento y soluciones tecnológicas</span>
+
+          <a
+            href="https://compumenhn.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            compumenhn.com
+          </a>
+        </div>
+
+      </div>
+
+      <p class="compumen-signature-slogan">
+        Tu tecnología en buenas manos, nuestras soluciones impulsan tu futuro.
+      </p>
+    `;
+
+    // Colocar la cabecera al inicio de la ventana
+
+    details.insertBefore(signature, details.firstChild);
+  });
+  
 });
