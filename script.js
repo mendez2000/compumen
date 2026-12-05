@@ -1,3 +1,4 @@
+
 // ======================================
 // COMPUMEN - JAVASCRIPT
 // ======================================
@@ -32,6 +33,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (menuToggle && navMenu) {
+
+    // Abrir y cerrar el menú
 
     menuToggle.addEventListener("click", () => {
       toggleMenu();
@@ -86,9 +89,9 @@ document.addEventListener("DOMContentLoaded", () => {
     currentYear.textContent = new Date().getFullYear();
   }
 
-  // =====================================
+  // ======================================
   // AMPLIAR IMÁGENES DE MUNDO TECNOLÓGICO
-  // =====================================
+  // ======================================
 
   const techImages = document.querySelectorAll(".tech-card > img");
 
@@ -103,6 +106,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   lightbox.appendChild(enlargedImage);
   document.body.appendChild(lightbox);
+
+  // Abrir imagen ampliada
 
   techImages.forEach((img) => {
 
@@ -119,6 +124,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   });
 
+  // Cerrar imagen ampliada
+
   function closeLightbox() {
 
     lightbox.classList.add("hidden");
@@ -134,7 +141,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
   }
 
-  lightbox.addEventListener("click", closeLightbox);
+  // Reducir la imagen al volver a hacer clic sobre ella
+
+  enlargedImage.addEventListener("click", closeLightbox);
+
+  // Cerrar también al hacer clic fuera de la imagen
+
+  lightbox.addEventListener("click", (event) => {
+
+    if (event.target === lightbox) {
+      closeLightbox();
+    }
+
+  });
 
   // ======================================
   // ARTÍCULOS EN VENTANA AMPLIA
@@ -236,9 +255,6 @@ document.addEventListener("DOMContentLoaded", () => {
         >
 
         <div class="compumen-signature-info">
-          <strong>CompuMen</strong>
-
-          <span>Conocimiento y soluciones tecnológicas</span>
 
           <a
             href="https://compumenhn.com/"
@@ -247,13 +263,16 @@ document.addEventListener("DOMContentLoaded", () => {
           >
             compumenhn.com
           </a>
+
+          <span>Conocimiento y soluciones tecnológicas</span>
+
+          <p class="compumen-signature-slogan">
+            En buenas manos, impulsando tu futuro.
+          </p>
+
         </div>
 
       </div>
-
-      <p class="compumen-signature-slogan">
-        Tu tecnología en buenas manos, impulsando tu futuro.
-      </p>
     `;
 
     // Insertar la cabecera al inicio del artículo
