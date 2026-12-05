@@ -1,3 +1,4 @@
+
 /* =========================================
    COMPUMEN - IDENTIDAD VISUAL
 ========================================= */
@@ -80,8 +81,6 @@ button {
   text-decoration: none;
 }
 
-/* ICONO DEL MONITOR */
-
 .logo-icon {
   width: 48px;
   height: 48px;
@@ -101,8 +100,6 @@ button {
   height: 38px;
   display: block;
 }
-
-/* NOMBRE COMPUMEN */
 
 .logo-text {
   font-family: "Arial Black", "Segoe UI", sans-serif;
@@ -1157,7 +1154,7 @@ button:focus-visible {
 }
 
 /* ======================================
-   REDES SOCIALES - PIE DE PAGINA
+   REDES SOCIALES - PIE DE PÁGINA
 ====================================== */
 
 .footer-social-title {
@@ -1196,6 +1193,7 @@ button:focus-visible {
 }
 
 /* COLORES ORIGINALES */
+
 .footer-social a:nth-child(1) {
   color: #1877f2;
 }
@@ -1209,6 +1207,7 @@ button:focus-visible {
 }
 
 /* RESALTADO AL PASAR EL MOUSE */
+
 .footer-social a:nth-child(1):hover {
   transform: scale(1.18);
   filter: drop-shadow(0 0 7px #1877f2);
@@ -1238,11 +1237,16 @@ button:focus-visible {
   gap: 28px;
 }
 
+/* TARJETAS */
+
 .tech-card {
+  display: flex;
+  flex-direction: column;
+  height: 450px;
+  overflow: hidden;
   background: #ffffff;
   border: 1px solid var(--border);
   border-radius: 17px;
-  overflow: hidden;
   box-shadow: 0 7px 24px rgba(16, 39, 70, 0.07);
   transition:
     transform 0.3s ease,
@@ -1254,20 +1258,32 @@ button:focus-visible {
   box-shadow: 0 17px 35px rgba(16, 39, 70, 0.13);
 }
 
-/* IMÁGENES DE LOS ARTÍCULOS */
+/* IMÁGENES */
+
 .tech-card > img {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  height: auto;
+  height: 280px;
+  flex-shrink: 0;
   object-fit: cover;
   object-position: center;
   display: block;
   background-color: #f3f7fc;
-  padding: 0;
+  cursor: zoom-in;
+  transition: filter 0.25s ease;
 }
 
-.tech-info {
-  padding: 25px;
+.tech-card > img:hover {
+  filter: brightness(1.04);
+}
+
+/* CONTENIDO DE LAS TARJETAS */
+
+.tech-card > div {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 20px;
 }
 
 .tech-category {
@@ -1276,104 +1292,76 @@ button:focus-visible {
   font-size: 11px;
   font-weight: 850;
   letter-spacing: 1.2px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
-.tech-info h3 {
+/* TÍTULOS */
+
+.tech-card > div > h3 {
   color: var(--dark);
-  font-size: 19px;
-  line-height: 1.45;
-  margin-bottom: 12px;
+  font-size: 18px;
+  line-height: 1.4;
+  min-height: 2.8em;
+  margin-bottom: 10px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 
-.tech-info > p {
+/* DESCRIPCIONES */
+
+.tech-card > div > p {
   color: var(--muted);
-  font-size: 14px;
-  line-height: 1.8;
+  font-size: 13px;
+  line-height: 1.65;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
 }
 
-.tech-details {
-  margin-top: 18px;
-  border-top: 1px solid var(--border);
-  padding-top: 15px;
+/* DETALLES Y BOTÓN */
+
+.tech-card > div > details {
+  margin-top: auto;
+  padding-top: 12px;
+  flex-shrink: 0;
+  text-align: right;
 }
 
-.tech-details summary {
+.tech-card details summary {
   display: inline-block;
-  color: var(--primary-dark);
-  font-size: 14px;
-  font-weight: 750;
+  text-align: center;
+  background: #1677df;
+  color: #ffffff;
+  padding: 9px 18px;
+  border-radius: 25px;
+  font-weight: 600;
   cursor: pointer;
+  transition: all 0.3s ease;
   list-style: none;
-  transition: color 0.3s ease;
+  font-size: 0;
 }
 
-.tech-details summary::-webkit-details-marker {
+.tech-card details summary::-webkit-details-marker {
   display: none;
 }
 
-.tech-details summary::after {
-  content: " +";
-  color: var(--secondary);
-  font-size: 17px;
-}
-
-.tech-details[open] summary::after {
-  content: " −";
-}
-
-.tech-details summary:hover {
-  color: var(--secondary);
-}
-
-.tech-article {
-  padding-top: 15px;
-  animation: techAppear 0.3s ease;
-}
-
-.tech-article p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.85;
-  margin-bottom: 13px;
-  text-align: left;
-}
-.tech-card > img {
-  height: 280px;
-}
-
-.tech-article p:last-child {
-  margin-bottom: 0;
-}
-
-.tech-article strong {
-  color: var(--dark);
-}
-
-.tech-footer-note {
-  text-align: center;
-  color: var(--muted);
+.tech-card details summary::after {
+  content: "Más información";
   font-size: 14px;
-  margin-top: 45px;
-  padding: 20px;
-  background: #e8f3ff;
-  border-radius: 12px;
+  color: #ffffff;
 }
 
-.tech-footer-note strong {
-  color: var(--primary-dark);
+.tech-card details[open] summary::after {
+  content: "Menos información";
 }
 
-@keyframes techAppear {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.tech-card details summary:hover {
+  background: #075bb5;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(22, 119, 223, 0.3);
 }
 
 /* TABLETAS */
@@ -1381,6 +1369,10 @@ button:focus-visible {
 @media (max-width: 1050px) {
   .tech-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tech-card {
+    height: 450px;
   }
 }
 
@@ -1392,35 +1384,26 @@ button:focus-visible {
     gap: 22px;
   }
 
+  .tech-card {
+    height: 440px;
+  }
+
   .tech-card > img {
-    height: 280px;
+    height: 155px;
   }
 
-  .tech-info {
-    padding: 23px;
+  .tech-card > div {
+    padding: 18px;
   }
 
-  .tech-info h3 {
+  .tech-card > div > h3 {
     font-size: 18px;
   }
-
-  .tech-footer-note {
-    margin-top: 30px;
-    font-size: 13px;
-  }
 }
-/* =====================================
+
+/* =========================================
    AMPLIAR IMÁGENES - MUNDO TECNOLÓGICO
-===================================== */
-
-.tech-card img {
-  cursor: zoom-in;
-  transition: filter 0.25s ease;
-}
-
-.tech-card img:hover {
-  filter: brightness(1.04);
-}
+========================================= */
 
 .image-lightbox {
   position: fixed;
@@ -1460,46 +1443,12 @@ button:focus-visible {
   }
 }
 
-/* =====================================
-   BOTÓN LEER MÁS
-===================================== */
-
-.tech-card details summary {
-  display: inline-block;
-  background: #1677df;
-  color: #ffffff;
-  padding: 9px 18px;
-  border-radius: 25px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  list-style: none;
-}
-
-.tech-card details summary::-webkit-details-marker {
-  display: none;
-}
-
-.tech-card details summary::after {
-  content: " +";
-  font-weight: bold;
-}
-
-.tech-card details[open] summary::after {
-  content: " −";
-}
-
-.tech-card details summary:hover {
-  background: #075bb5;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(22, 119, 223, 0.3);
-}
-
 /* =========================================
-   COMPUMEN - ARTÍCULOS EN VENTANA AMPLIA
+   ARTÍCULOS EN VENTANA AMPLIA
 ========================================= */
 
-/* Permitir que la ventana salga de la tarjeta */
+/* PERMITIR QUE LA VENTANA SALGA DE LA TARJETA */
+
 .tech-card:has(details[open]) {
   position: relative;
   z-index: 1000;
@@ -1507,43 +1456,30 @@ button:focus-visible {
   transform: none;
 }
 
-/* Ventana amplia del artículo */
+/* VENTANA AMPLIA */
+
 .tech-card details[open] {
   position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-
   width: min(1100px, 92vw);
   height: min(88vh, 900px);
-
   overflow-y: auto;
   overflow-x: hidden;
-
   background: #ffffff;
   padding: 28px 38px;
   border-radius: 18px;
-
   border: 1px solid #dce6f1;
-
   box-shadow:
     0 0 0 100vmax rgba(8, 24, 48, 0.78),
     0 20px 60px rgba(0, 0, 0, 0.25);
-
   z-index: 10000;
   animation: articleWindowAppear 0.25s ease;
 }
 
+/* CONTENIDO DEL ARTÍCULO */
 
-
-
-
-
-
-
-
-/* Contenido del artículo */
-.tech-card details[open] .tech-details,
 .tech-card details[open] .tech-article {
   width: 100%;
   max-width: 100%;
@@ -1551,14 +1487,16 @@ button:focus-visible {
   padding-top: 22px;
 }
 
-/* Títulos dentro de la ventana */
+/* TÍTULOS INTERNOS */
+
 .tech-card details[open] h4 {
   color: #102b4e;
   font-size: 19px;
   margin: 25px 0 12px;
 }
 
-/* Texto del artículo */
+/* TEXTO DEL ARTÍCULO */
+
 .tech-card details[open] p,
 .tech-card details[open] li {
   color: #46566b;
@@ -1566,118 +1504,7 @@ button:focus-visible {
   line-height: 1.85;
 }
 
-/* Listas */
-.tech-card details[open] ul,
-.tech-card details[open] ol {
-  padding-left: 25px;
-  margin-bottom: 20px;
-}
-
-/* Barra de desplazamiento */
-.tech-card details[open]::-webkit-scrollbar {
-  width: 9px;
-}
-
-.tech-card details[open]::-webkit-scrollbar-thumb {
-  background: #a9c9e9;
-  border-radius: 10px;
-}
-
-.tech-card details[open]::-webkit-scrollbar-track {
-  background: #f1f6fc;
-}
-
-/* Animación */
-@keyframes articleWindowAppear {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -47%);
-  }
-
-  to {
-    opacity: 1;
-    transform: translate(-50%, -50%);
-  }
-}
-
-/* Adaptación para celulares */
-@media (max-width: 600px) {
-  .tech-card details[open] {
-    width: 94vw;
-    height: 92vh;
-    padding: 20px 18px;
-    border-radius: 14px;
-  }
-
-  .tech-card details[open] h4 {
-    font-size: 17px;
-  }
-
-  .tech-card details[open] p,
-  .tech-card details[open] li {
-    font-size: 14px;
-    line-height: 1.75;
-  }
-}
-/* =========================================
-   COMPUMEN - BANNER MUNDO TECNOLÓGICO
-========================================= */
-
-.tech-banner {
-  width: 100%;
-  margin: 0 auto 40px;
-  overflow: hidden;
-  border-radius: 20px;
-  background: #101b2d;
-  box-shadow: 0 12px 30px rgba(16, 39, 70, 0.12);
-}
-
-
-
-/* =========================================
-   BANNER MUNDO TECNOLÓGICO
-========================================= */
-
-.tech-banner {
-  width: 100%;
-  margin: 0 auto 40px;
-  overflow: hidden;
-  border-radius: 20px;
-  background: transparent;
-  box-shadow: 0 12px 30px rgba(16, 39, 70, 0.12);
-}
-
-.tech-banner img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-width: 100%;
-  object-fit: contain;
-  object-position: center;
-}
-
-/* TABLETAS */
-@media (max-width: 768px) {
-  .tech-banner {
-    border-radius: 15px;
-    margin-bottom: 30px;
-  }
-}
-
-/* CELULARES */
-@media (max-width: 480px) {
-  .tech-banner {
-    border-radius: 12px;
-    margin-bottom: 25px;
-  }
-}
-
-
-
-
-/* =========================================
-   CORRECCIÓN DE LISTAS EN ARTÍCULOS
-========================================= */
+/* LISTAS */
 
 .tech-card details[open] ul,
 .tech-card details[open] ol {
@@ -1702,12 +1529,39 @@ button:focus-visible {
   list-style-type: decimal;
 }
 
+/* BARRA DE DESPLAZAMIENTO */
+
+.tech-card details[open]::-webkit-scrollbar {
+  width: 9px;
+}
+
+.tech-card details[open]::-webkit-scrollbar-thumb {
+  background: #a9c9e9;
+  border-radius: 10px;
+}
+
+.tech-card details[open]::-webkit-scrollbar-track {
+  background: #f1f6fc;
+}
+
+/* ANIMACIÓN */
+
+@keyframes articleWindowAppear {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -47%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
 /* =========================================
-   COMPUMEN - FORMATO UNIFICADO DE ARTÍCULOS
-   MUNDO TECNOLÓGICO
+   FORMATO UNIFICADO DE ARTÍCULOS
 ========================================= */
 
-/* Contenido general */
 .tech-card .tech-article {
   width: 100%;
   text-align: justify;
@@ -1715,7 +1569,6 @@ button:focus-visible {
   color: #46566b;
 }
 
-/* Párrafos */
 .tech-card .tech-article p {
   text-align: justify;
   line-height: 1.75;
@@ -1723,7 +1576,6 @@ button:focus-visible {
   font-size: 15px;
 }
 
-/* Títulos internos */
 .tech-card .tech-article h4 {
   text-align: left;
   color: #102b4e;
@@ -1733,7 +1585,6 @@ button:focus-visible {
   margin: 26px 0 12px;
 }
 
-/* Listas numeradas y con viñetas */
 .tech-card .tech-article ul,
 .tech-card .tech-article ol {
   padding-left: 30px;
@@ -1741,7 +1592,6 @@ button:focus-visible {
   list-style-position: outside;
 }
 
-/* Elementos de las listas */
 .tech-card .tech-article li {
   display: list-item;
   text-align: justify;
@@ -1751,13 +1601,152 @@ button:focus-visible {
   padding-left: 4px;
 }
 
-/* Palabras destacadas */
 .tech-card .tech-article strong {
   color: #173e68;
   font-weight: 700;
 }
 
-/* Adaptación para celulares */
+/* =========================================
+   BLOQUEAR SCROLL DEL FONDO
+========================================= */
+
+.tech-card details[open] {
+  overscroll-behavior: contain;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+}
+
+body:has(.tech-card details[open]) {
+  overflow: hidden;
+}
+
+/* =========================================
+   CABECERA FIJA EN LOS ARTÍCULOS
+========================================= */
+
+.compumen-article-signature {
+  position: sticky;
+  top: 0;
+  z-index: 10005;
+  margin: -28px -38px 20px;
+  padding: 16px 38px;
+  background: #43608b;
+  border-bottom: 2px solid #0c73e2;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.compumen-signature-content {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.compumen-signature-content img {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+}
+
+.compumen-signature-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.compumen-signature-info strong {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.compumen-signature-info span {
+  color: #d7e5f5;
+  font-size: 13px;
+}
+
+.compumen-signature-info a {
+  color: #55baff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.compumen-signature-info a:hover {
+  color: #ffffff;
+}
+
+.compumen-signature-slogan {
+  color: #d7e5f5 !important;
+  font-size: 12px !important;
+  font-style: italic;
+  margin: 12px 0 0 !important;
+  text-align: left !important;
+}
+
+/* BOTÓN FIJO PARA CERRAR EL ARTÍCULO */
+
+.tech-card details[open] > summary {
+  position: sticky;
+  top: 180px;
+  z-index: 10004;
+  display: inline-block;
+  margin: 0 0 22px;
+  padding: 10px 22px;
+  background: #101b2d;
+  color: #ffffff;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* =========================================
+   BANNER MUNDO TECNOLÓGICO
+========================================= */
+
+.tech-banner {
+  width: 100%;
+  margin: 0 auto 40px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: transparent;
+  box-shadow: 0 12px 30px rgba(16, 39, 70, 0.12);
+}
+
+.tech-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.tech-footer-note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 45px;
+  padding: 20px;
+  background: #e8f3ff;
+  border-radius: 12px;
+}
+
+.tech-footer-note strong {
+  color: var(--primary-dark);
+}
+
+/* =========================================
+   ADAPTACIÓN DE ARTÍCULOS Y BANNER
+========================================= */
+
+@media (max-width: 768px) {
+  .tech-banner {
+    border-radius: 15px;
+    margin-bottom: 30px;
+  }
+}
+
 @media (max-width: 600px) {
   .tech-card .tech-article p,
   .tech-card .tech-article li {
@@ -1773,273 +1762,58 @@ button:focus-visible {
   .tech-card .tech-article ol {
     padding-left: 25px;
   }
-}
 
-/* =========================================
-   COMPUMEN - BLOQUEAR SCROLL DEL FONDO
-   AL LEER UN ARTÍCULO
-========================================= */
-
-.tech-card details[open] {
-  overscroll-behavior: contain;
-  overscroll-behavior-y: contain;
-  touch-action: pan-y;
-}
-
-/* Evitar que el fondo se desplace */
-body:has(.tech-card details[open]) {
-  overflow: hidden;
-}
-
-/* =========================================
-   COMPUMEN - TARJETAS UNIFORMES
-   MUNDO TECNOLÓGICO
-========================================= */
-
-/* Todas las tarjetas con la misma altura */
-.tech-card {
-  display: flex;
-  flex-direction: column;
-  height: 450px;
-  overflow: hidden;
-}
-
-/* Imágenes más compactas y uniformes */
-@media (max-width: 600px) {
-  .tech-card > img {
-    height: 175px;
-    min-height: 175px;
-    flex-basis: 175px;
-  }
-}
-
-/* Contenido de las tarjetas */
-.tech-card > div {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  padding: 20px;
-}
-
-/* Categorías */
-.tech-card .tech-category {
-  margin-bottom: 8px;
-}
-
-/* Títulos: máximo dos líneas */
-.tech-card > div > h3 {
-  font-size: 18px;
-  line-height: 1.4;
-  min-height: 2.8em;
-  margin-bottom: 10px;
-
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-}
-
-/* Descripciones: máximo tres líneas */
-.tech-card > div > p {
-  font-size: 13px;
-  line-height: 1.65;
-
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  overflow: hidden;
-}
-
-/* =========================================
-   BOTÓN LEER MÁS - ALINEADO A LA DERECHA
-========================================= */
-
-.tech-card > div > details {
-  margin-top: auto;
-  padding-top: 12px;
-  flex-shrink: 0;
-  text-align: right;
-}
-
-/* Botón */
-.tech-card details summary {
-  display: inline-block;
-  text-align: center;
-}
-
-/* TABLETAS */
-@media (max-width: 1050px) {
-  .tech-card {
-    height: 450px;
-  }
-}
-
-/* CELULARES */
-@media (max-width: 600px) {
-  .tech-card {
-    height: 440px;
+  .tech-card details[open] {
+    width: 94vw;
+    height: 92vh;
+    padding: 20px 18px;
+    border-radius: 14px;
   }
 
-  .tech-card > img {
-    height: 155px;
-    min-height: 155px;
-    flex-basis: 155px;
+  .tech-card details[open] h4 {
+    font-size: 17px;
   }
 
-  .tech-card > div {
-    padding: 18px;
+  .tech-card details[open] p,
+  .tech-card details[open] li {
+    font-size: 14px;
+    line-height: 1.75;
   }
-}
-/* Cambiar texto del botón según su estado */
-.tech-card details summary {
-  font-size: 0;
-}
 
-.tech-card details summary::after {
-  content: "Más información";
-  font-size: 14px;
-}
+  .compumen-article-signature {
+    margin: -20px -18px 18px;
+    padding: 14px 20px;
+  }
 
-.tech-card details[open] summary::after {
-  content: "Menos información";
-  font-size: 14px;
-}
-/* Cambiar texto del botón según su estado */
-.tech-card details summary {
-  font-size: 0;
-}
+  .compumen-signature-content img {
+    width: 48px;
+    height: 48px;
+  }
 
-.tech-card details summary::after {
-  content: "Más información";
-  font-size: 14px;
-  color: #ffffff;
-}
+  .compumen-signature-info strong {
+    font-size: 16px;
+  }
 
-.tech-card details[open] summary::after {
-  content: "Menos información";
-  font-size: 14px;
-  color: #ffffff;
-}
+  .compumen-signature-info span,
+  .compumen-signature-info a {
+    font-size: 12px;
+  }
 
+  .compumen-signature-slogan {
+    font-size: 11px !important;
+  }
 
+  .tech-card details[open] > summary {
+    top: 155px;
+  }
 
-/* =========================================
-   COMPUMEN - CABECERA FIJA EN LOS ARTÍCULOS
-========================================= */
-
-/* CABECERA CON LOGO */
-.compumen-article-signature {
-    position: sticky;
-    top: 0;
-    z-index: 10005;
-
-    margin: -28px -38px 20px;
-    padding: 16px 38px;
-
-    background: #43608b;
-    border-bottom: 2px solid #0c73e2;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
-}
-
-.compumen-signature-content {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-.compumen-signature-content img {
-    width: 85px;
-    height: 85px;
-    object-fit: contain;
-}
-
-.compumen-signature-info {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.compumen-signature-info strong {
-    color: #ffffff;
-    font-size: 18px;
-    font-weight: 700;
-}
-
-.compumen-signature-info span {
-    color: #d7e5f5;
+  .tech-footer-note {
+    margin-top: 30px;
     font-size: 13px;
-}
+  }
 
-.compumen-signature-info a {
-    color: #55baff;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.compumen-signature-info a:hover {
-    color: #ffffff;
-}
-
-.compumen-signature-slogan {
-    color: #d7e5f5 !important;
-    font-size: 12px !important;
-    font-style: italic;
-    margin: 12px 0 0 !important;
-    text-align: left !important;
-}
-
-/* BOTÓN MENOS INFORMACIÓN */
-.tech-card details[open] > summary {
-    position: sticky;
-    top: 180px;
-    z-index: 10004;
-
-    display: inline-block;
-    margin: 0 0 22px;
-    padding: 10px 22px;
-
-    background: #101b2d;
-    color: #ffffff;
-    border-radius: 25px;
-
-    cursor: pointer;
-    font-weight: 700;
-    text-align: center;
-}
-
-/* ADAPTACIÓN PARA CELULARES */
-@media (max-width: 600px) {
-    .tech-card details[open] > summary {
-        top: 155px;
-    }
-}
-
-    .compumen-article-signature {
-        margin: -20px -18px 18px;
-        padding: 14px 20px;
-    }
-
-    .compumen-signature-content img {
-        width: 48px;
-        height: 48px;
-    }
-
-    .compumen-signature-info strong {
-        font-size: 16px;
-    }
-
-    .compumen-signature-info span,
-    .compumen-signature-info a {
-        font-size: 12px;
-    }
-
-    .compumen-signature-slogan {
-        font-size: 11px !important;
-    }
-
-    .tech-card details[open] > summary {
-        top: 130px;
-    }
+  .tech-banner {
+    border-radius: 12px;
+    margin-bottom: 25px;
+  }
 }
