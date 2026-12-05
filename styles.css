@@ -1534,24 +1534,13 @@ button:focus-visible {
   animation: articleWindowAppear 0.25s ease;
 }
 
-/* Botón de cerrar / Leer más */
-.tech-card details[open] > summary {
-  position: sticky;
-  top: 0;
-  z-index: 2;
 
-  display: inline-block;
-  margin-bottom: 22px;
 
-  background: #1677df;
-  color: #ffffff;
 
-  padding: 10px 22px;
-  border-radius: 25px;
 
-  cursor: pointer;
-  font-weight: 700;
-}
+
+
+
 
 /* Contenido del artículo */
 .tech-card details[open] .tech-details,
@@ -1934,14 +1923,16 @@ body:has(.tech-card details[open]) {
 }
 
 
+
 /* =========================================
-   CABECERA FIJA COMPUMEN - MUNDO TECNOLÓGICO
+   COMPUMEN - CABECERA FIJA EN LOS ARTÍCULOS
 ========================================= */
 
+/* CABECERA CON LOGO */
 .compumen-article-signature {
     position: sticky;
-    top: -28px;
-    z-index: 50;
+    top: 0;
+    z-index: 10005;
 
     margin: -28px -38px 20px;
     padding: 16px 38px;
@@ -1987,6 +1978,10 @@ body:has(.tech-card details[open]) {
     text-decoration: none;
 }
 
+.compumen-signature-info a:hover {
+    color: #ffffff;
+}
+
 .compumen-signature-slogan {
     color: #d7e5f5 !important;
     font-size: 12px !important;
@@ -1995,12 +1990,34 @@ body:has(.tech-card details[open]) {
     text-align: left !important;
 }
 
-.compumen-signature-info a:hover {
+/* BOTÓN MENOS INFORMACIÓN */
+.tech-card details[open] > summary {
+    position: sticky;
+    top: 180px;
+    z-index: 10004;
+
+    display: inline-block;
+    margin: 0 0 22px;
+    padding: 10px 22px;
+
+    background: #101b2d;
     color: #ffffff;
+    border-radius: 25px;
+
+    cursor: pointer;
+    font-weight: 700;
+    text-align: center;
 }
 
+/* ADAPTACIÓN PARA CELULARES */
 @media (max-width: 600px) {
+    .tech-card details[open] > summary {
+        top: 155px;
+    }
+}
+
     .compumen-article-signature {
+        margin: -20px -18px 18px;
         padding: 14px 20px;
     }
 
@@ -2021,16 +2038,8 @@ body:has(.tech-card details[open]) {
     .compumen-signature-slogan {
         font-size: 11px !important;
     }
-}
-/* Mantener visible el botón Menos información */
-.tech-card details[open] > summary {
-    position: sticky;
-    top: 0;
-    z-index: 10003;
-    background: #101b2d;
-    color: #ffffff;
-    cursor: pointer;
-}
-.tech-footer-note {
-    margin-top: 45px !important;
+
+    .tech-card details[open] > summary {
+        top: 130px;
+    }
 }
