@@ -1643,13 +1643,18 @@ button:focus-visible {
   box-shadow: 0 12px 30px rgba(16, 39, 70, 0.12);
 }
 
-/* BANNER MUNDO TECNOLÓGICO - AJUSTE AUTOMÁTICO */
+
+
+/* =========================================
+   BANNER MUNDO TECNOLÓGICO
+========================================= */
+
 .tech-banner {
   width: 100%;
   margin: 0 auto 40px;
   overflow: hidden;
   border-radius: 20px;
-  background: #101b2d;
+  background: transparent;
   box-shadow: 0 12px 30px rgba(16, 39, 70, 0.12);
 }
 
@@ -1657,6 +1662,7 @@ button:focus-visible {
   display: block;
   width: 100%;
   height: auto;
+  max-width: 100%;
   object-fit: contain;
   object-position: center;
 }
@@ -1677,29 +1683,10 @@ button:focus-visible {
   }
 }
 
-/* TABLETAS */
-@media (max-width: 768px) {
-  .tech-banner {
-    border-radius: 15px;
-    margin-bottom: 30px;
-  }
 
-  .tech-banner img {
-    aspect-ratio: 16 / 7;
-  }
-}
 
-/* CELULARES */
-@media (max-width: 480px) {
-  .tech-banner {
-    border-radius: 12px;
-    margin-bottom: 25px;
-  }
 
-  .tech-banner img {
-    aspect-ratio: 4 / 3;
-  }
-} /* =========================================
+/* =========================================
    CORRECCIÓN DE LISTAS EN ARTÍCULOS
 ========================================= */
 
