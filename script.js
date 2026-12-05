@@ -182,7 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
 
       <p class="compumen-signature-slogan">
-        Tu tecnología en buenas manos, nuestras soluciones impulsan tu futuro.
+        Tu tecnología en buenas manos, impulsando tu futuro.
       </p>
     `;
 
